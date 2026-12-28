@@ -1,0 +1,11 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {"name": "debug", "generator": "Unix Makefiles", "binaryDir": "${sourceDir}/build/clion-debug",
+     "toolchainFile": "/opt/undos-sdk/share/cmake/UnDOS/UnDOS-toolchain.cmake",
+     "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug", "CMAKE_EXPORT_COMPILE_COMMANDS": true, "UnDOS_DIR": "/opt/undos-sdk/share/cmake/UnDOS"},
+     "vendor": {"jetbrains.com/clion": {"toolchain": "UnDOS SDK"}}},
+    {"name": "release", "inherits": "debug", "binaryDir": "${sourceDir}/build/clion-release", "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}}
+  ],
+  "buildPresets": [{"name": "debug", "configurePreset": "debug", "jobs": 4}, {"name": "release", "configurePreset": "release", "jobs": 4}]
+}

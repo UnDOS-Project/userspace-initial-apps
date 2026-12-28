@@ -9,7 +9,7 @@
 #include "display_probe.hpp"
 #include "font_config.hpp"
 #include "standard_handle_release.hpp"
-#include "../Fontloader/font_load_result.hpp"
+#include "font_load_result.hpp"
 
 extern "C" const char *init_shared_message();
 

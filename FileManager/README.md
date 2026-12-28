@@ -51,7 +51,7 @@ Not yet checked on hardware: runtime behaviour of the port as a whole.
 
 ## Build
 
-The `apps` helper in `Scripts/build.py` builds it, and `build-hdd.sh` puts it on
+The `apps` helper in `Tools/build.py` builds it, and `build-hdd.sh` puts it on
 `HDD_IMG.IMG`. Standalone:
 
 ```sh

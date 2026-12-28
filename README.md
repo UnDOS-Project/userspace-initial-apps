@@ -3,6 +3,9 @@
 This project contains the applications included with UnDOS. `build.py` builds
 them against an installed UnDOS SDK and writes an artifact manifest.
 
+Each application also has standalone [CLion Docker presets](Docs/CLion.md)
+using the published SDK image.
+
 To build with the published SDK image, run from the parent directory:
 
 ```sh
