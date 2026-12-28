@@ -1,0 +1,23 @@
+name: Build userspace applications
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: workspace/userspace-apps
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: UnDOS-Project/toolchain
+          token: ${{ secrets.UNDOS_DEPENDENCY_TOKEN }}
+          path: workspace/toolchain
+          persist-credentials: false
+      - uses: ./workspace/toolchain/.github/actions/build-component
+        with:
+          component: userspace-apps
+          dependency-token: ${{ secrets.UNDOS_DEPENDENCY_TOKEN }}

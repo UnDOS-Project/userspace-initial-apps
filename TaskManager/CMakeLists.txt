@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.27)
+project(TaskManager LANGUAGES CXX)
+
+find_package(UnDOS CONFIG REQUIRED)
+
+add_executable(taskmgr main.cpp)
+target_compile_features(taskmgr PRIVATE cxx_std_20)
+target_compile_options(taskmgr PRIVATE -Os)
+target_link_libraries(taskmgr PRIVATE UnDOS::GUI)
+
+add_executable(taskprobe probe.cpp)
+target_compile_features(taskprobe PRIVATE cxx_std_20)
+target_compile_options(taskprobe PRIVATE -Os)
+target_link_libraries(taskprobe PRIVATE UnDOS::Application)
+
+add_executable(taskcap probe.cpp)
+target_compile_features(taskcap PRIVATE cxx_std_20)
+target_compile_options(taskcap PRIVATE -Os)
+target_compile_definitions(taskcap PRIVATE TASK_CAPTURE_WRAPPER)
+target_link_libraries(taskcap PRIVATE UnDOS::Application)
