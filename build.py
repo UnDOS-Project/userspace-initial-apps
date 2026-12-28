@@ -27,6 +27,13 @@ APPLICATIONS = {
     "Fontloader": ("fontload.elf",),
 }
 INSTALL_NAMES = {("TaskManager", "taskprobe.elf"): "taskprob.elf"}
+RESOURCES = {
+    "System/ek18.txt": ROOT / "Krecv/ek18/COPYING",
+    "System/winlic.txt": ROOT / "FileManager/winfile/LICENSE",
+    "System/PROGMAN.INI": ROOT / "Progman/PROGMAN.INI",
+    "System/DISPLAY.CFG": ROOT / "Init/DISPLAY.CFG",
+    "System/FONTS.INI": ROOT / "Init/FONTS.INI",
+}
 
 
 def main():
@@ -69,7 +76,12 @@ def main():
             if destination in files:
                 raise RuntimeError(f"Duplicate application artifact: {destination}")
             files[destination] = str(path)
-    files["System/ek18.txt"] = str(ROOT / "Krecv/ek18/COPYING")
+    for destination, path in RESOURCES.items():
+        if not path.is_file():
+            raise RuntimeError(f"Missing application resource: {path}")
+        if destination in files:
+            raise RuntimeError(f"Duplicate application artifact: {destination}")
+        files[destination] = str(path)
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     args.manifest.write_text(json.dumps({"files": files}, indent=2) + "\n")
 
